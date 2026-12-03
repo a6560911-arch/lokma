@@ -19,9 +19,13 @@ flutter:
   assets:
     - assets/food/
     - assets/data/
+    - assets/brand/
   fonts:
     - family: Cairo
       fonts:
         - asset: assets/fonts/Cairo.ttf
+    - family: Pacifico
+      fonts:
+        - asset: assets/fonts/Pacifico-Regular.ttf
 dependency_overrides:
   shared_preferences_android: 2.3.4

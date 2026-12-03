@@ -437,30 +437,23 @@ class _CheckP extends CustomPainter {
   bool shouldRepaint(covariant _CheckP o) => o.t != t;
 }
 
-/// Wordmark logo: "lokma" / "لقمة" on a red badge, with a gentle float.
+/// Brand mark: bitten circle with "لقمة". [cream] is for red backgrounds.
 class LokmaLogo extends StatelessWidget {
   final double size;
-  final bool light;
-  const LokmaLogo({super.key, this.size = 90, this.light = false});
+  final bool cream;
+  const LokmaLogo({super.key, this.size = 90, this.cream = false});
   @override
-  Widget build(BuildContext context) {
-    final a = Scope.of(context);
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(colors: [kRedLight, kRed], begin: Alignment.topLeft, end: Alignment.bottomRight),
-        borderRadius: BorderRadius.circular(size * 0.32),
-        boxShadow: [BoxShadow(color: kRed.withOpacity(0.45), blurRadius: size * 0.3, offset: Offset(0, size * 0.1))],
-      ),
-      alignment: Alignment.center,
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text('🍽️', style: TextStyle(fontSize: size * 0.34)),
-        Text(a.ar ? 'لقمة' : 'lokma',
-            style: TextStyle(color: Colors.white, fontSize: size * 0.24, fontWeight: FontWeight.w900, fontStyle: a.ar ? FontStyle.normal : FontStyle.italic, height: 1)),
-      ]),
-    );
-  }
+  Widget build(BuildContext context) =>
+      Image.asset(cream ? 'assets/brand/mark_cream.png' : 'assets/brand/mark_red.png', width: size, height: size, fit: BoxFit.contain);
+}
+
+/// Script wordmark "lokma".
+class LokmaWord extends StatelessWidget {
+  final double size;
+  final Color color;
+  const LokmaWord({super.key, this.size = 40, this.color = kRed});
+  @override
+  Widget build(BuildContext context) => Text('lokma', style: TextStyle(fontFamily: 'Pacifico', fontSize: size, color: color, height: 1.2));
 }
 
 void toast(BuildContext context, String msg, {IconData icon = Icons.check_circle}) {

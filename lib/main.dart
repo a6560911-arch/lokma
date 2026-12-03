@@ -176,21 +176,10 @@ class _SplashState extends State<Splash> with TickerProviderStateMixin {
                   angle: (1 - s) * -0.8,
                   child: Transform.scale(
                     scale: s,
-                    child: Container(
-                      width: 150,
-                      height: 150,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(48),
-                        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.25), blurRadius: 40, offset: const Offset(0, 16))],
-                      ),
-                      alignment: Alignment.center,
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        const Text('🍽️', style: TextStyle(fontSize: 56)),
-                        Text(a.ar ? 'لقمة' : 'lokma',
-                            style: TextStyle(color: kRed, fontSize: 34, fontWeight: FontWeight.w900, height: 1, fontStyle: a.ar ? FontStyle.normal : FontStyle.italic)),
-                      ]),
-                    ),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: const [
+                      LokmaLogo(size: 190, cream: true),
+                      LokmaWord(size: 58, color: Colors.white),
+                    ]),
                   ),
                 ),
                 const SizedBox(height: 26),
@@ -395,7 +384,7 @@ class _LoginState extends State<Login> {
           padding: const EdgeInsets.all(26),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const SizedBox(height: 20),
-            const Reveal(child: LokmaLogo(size: 84)),
+            const Reveal(child: Row(mainAxisSize: MainAxisSize.min, children: [LokmaLogo(size: 84), SizedBox(width: 6), LokmaWord(size: 40)])),
             const SizedBox(height: 28),
             Reveal(index: 1, child: Text(a.t('welcome'), style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w900))),
             Reveal(index: 2, child: Text(a.t('login_sub'), style: TextStyle(fontSize: 16, color: Colors.grey.shade600))),
