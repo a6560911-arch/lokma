@@ -1,0 +1,93 @@
+fries|French fries
+taameya|Ta'ameya
+molokhia|Molokhia dish
+rice_me3ammar|Rice pudding clay pot
+kebda|Kibda Egyptian liver dish
+pepperoni|Pepperoni pizza slice
+sayadeya|Sayadiyah fish rice
+baba|Baba ghanoush
+tabbouleh|Tabbouleh
+hummus|Hummus
+roz_laban|Roz bel laban
+sahlab|Salep drink sahlab
+orange_juice|Orange juice glass fresh
+lemon_mint|Lemon mint juice
+tamarind|Tamarind juice
+iced_coffee|Iced coffee
+mombar|Mombar sausage
+bamia|Okra stew bamia
+hamam|Stuffed pigeon hamam mahshi
+ful_tahini|Ful medames tahini
+koshary_royal|Koshari
+bessara|Bessara
+kofta_tagen|Kofta tajine
+taameya_sand|Falafel sandwich
+ful_sand|Ful medames sandwich
+kebda_sand|Liver sandwich
+kofta_sand|Kofta sandwich
+sogok|Sausage sandwich
+meat_shawarma|Beef shawarma
+hawawshi_cheese|Hawawshi
+hotdog|Hot dog
+feteer_meat|Feteer
+feteer_cheese|Feteer cheese
+feteer_sugar|Feteer sweet
+feteer_mix|Feteer meshaltet
+omelette|Omelette cheese
+eggs_cheese|Scrambled eggs tomato
+pancake|Pancakes
+waffle|Waffle chocolate
+bbq_burger|Bacon cheeseburger
+mushroom_burger|Mushroom burger
+onion_rings|Onion rings
+coleslaw|Coleslaw
+chicken_wings|Buffalo wings
+nuggets|Chicken nuggets
+fried_family|Fried chicken bucket
+chicken_rice|Chicken and rice
+quarter_chicken|Roast chicken quarter
+lamb_chops|Lamb chops grilled
+liver_grill|Grilled liver
+kebab_chicken|Chicken kebab
+fried_fish|Fried fish tilapia
+fish_fillet|Fish fillet fried
+shrimp_tagen|Shrimp tagine
+shrimp_rice|Shrimp rice
+fish_soup|Fish soup
+pizza_ranch|Chicken pizza
+pizza_veggie|Vegetarian pizza
+pizza_cheese|Four cheese pizza
+lasagna|Lasagne
+penne|Penne arrabbiata
+mac_cheese|Macaroni and cheese
+mahalabia|Muhallebi
+zalabia|Luqmat al-qadi
+kunafa_mango|Kunafa
+cheesecake|Cheesecake strawberry
+ice_cream|Ice cream scoops
+qatayef|Qatayef
+balah|Balah el sham
+lentil_soup|Lentil soup
+lisan|Orzo soup
+salad_baladi|Egyptian salad
+fattoush|Fattoush salad
+rice_plain|Rice with vermicelli
+pickles|Pickled vegetables torshi
+nescafe|Instant coffee mug
+latte|Caffe latte
+espresso|Espresso cup
+hot_choc|Hot chocolate
+anise|Anise tea
+cinnamon_milk|Cinnamon milk
+guava|Guava juice
+lemon_juice|Lemon juice
+carrot|Carrot juice
+pomegranate|Pomegranate juice
+banana_milk|Banana milk
+sobia|Sobia drink
+erk_sous|Licorice drink erk sous
+fruit_cocktail|Fruit cocktail juice
+mojito|Mojito
+milkshake|Chocolate milkshake
+soda|Cola glass drink
+water|Bottled water

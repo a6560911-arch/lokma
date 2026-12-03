@@ -1,0 +1,73 @@
+# Photo credits
+
+Food photos come from Wikimedia Commons under free licenses (CC0, public domain, CC BY, CC BY-SA).
+
+- `alfredo`: File:Chicken fettuccine alfredo.JPG by Dllu (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Chicken_fettuccine_alfredo.JPG
+- `baba`: File:Baba ghanoush prep.jpg by gran (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Baba_ghanoush_prep.jpg
+- `baklava`: File:Baklava - Turkish special, 80-ply.JPEG by Kultigin (Public domain) https://commons.wikimedia.org/wiki/File:Baklava_-_Turkish_special,_80-ply.JPEG
+- `bamia`: File:Bamia-Ocras tomate (cropped).JPG by Tamorlan (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Bamia-Ocras_tomate_(cropped).JPG
+- `basbousa`: File:Basboosa.jpg by stu_spivack (CC BY-SA 2.0) https://commons.wikimedia.org/wiki/File:Basboosa.jpg
+- `basterma_eggs`: File:Fried breakfast Rose Cafe Tottenham London N15 England 01 darker.jpg by Acabashi (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Fried_breakfast_Rose_Cafe_Tottenham_London_N15_England_01_darker.jpg
+- `bechamel`: File:Pastitsio homemade.jpg by Sam Bailey (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Pastitsio_homemade.jpg
+- `beef_burger`: File:Hamburger with beef bacon.jpg by عمرو (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Hamburger_with_beef_bacon.jpg
+- `bessara`: File:Bissara (Moroccan Dip).JPG by Miansari66 (CC0) https://commons.wikimedia.org/wiki/File:Bissara_(Moroccan_Dip).JPG
+- `calamari`: File:Malaysian fried squid with buttermilk.jpg by Ezehelm (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Malaysian_fried_squid_with_buttermilk.jpg
+- `cappuccino`: File:A-cup-of-cappuccino-coffee-dar-es-salaam-cafe.jpg by Aneth David (SLU) (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:A-cup-of-cappuccino-coffee-dar-es-salaam-cafe.jpg
+- `cheesecake`: File:Mondays at Il Forno - Cheesecake with strawberry sauce.jpg by Alex Dugger (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Mondays_at_Il_Forno_-_Cheesecake_with_strawberry_sauce.jpg
+- `chicken_burger`: File:Chicken-burger-combo (1).jpg by Chikex (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Chicken-burger-combo_(1).jpg
+- `chicken_pane`: File:Classic chicken schnitzel - Schnitzel & Co. 2026-05-16.jpg by Andy Li (CC0) https://commons.wikimedia.org/wiki/File:Classic_chicken_schnitzel_-_Schnitzel_%26_Co._2026-05-16.jpg
+- `double_burger`: File:McDonald's McDouble burger.jpg by Evan-Amos (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:McDonald%27s_McDouble_burger.jpg
+- `fatta`: File:Egyptian fatta.gif by Mkevy (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Egyptian_fatta.gif
+- `feteer`: File:Egyptian-food-16.jpg by Mohamed Ouda (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Egyptian-food-16.jpg
+- `feteer_mix`: File:Egyptian-food-16.jpg by Mohamed Ouda (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Egyptian-food-16.jpg
+- `fish_fillet`: File:Fried Fish Fillet with Mayonnaise.jpg by Ceeseven (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Fried_Fish_Fillet_with_Mayonnaise.jpg
+- `fried_chicken`: File:Fried-Chicken-Set.jpg by Evan-Amos (CC0) https://commons.wikimedia.org/wiki/File:Fried-Chicken-Set.jpg
+- `fried_family`: File:Looking down into KFC bucket of fried chicken (34956588243).jpg by Willis Lam (CC BY-SA 2.0) https://commons.wikimedia.org/wiki/File:Looking_down_into_KFC_bucket_of_fried_chicken_(34956588243).jpg
+- `fried_fish`: File:Fried Tilapia Fish.jpg by Ganesh Dhamodkar (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Fried_Tilapia_Fish.jpg
+- `ful`: File:Foul Mdammis, Tunisie.jpg by Habib M'henni (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Foul_Mdammis,_Tunisie.jpg
+- `ful_tahini`: File:Foul with tahina at Agasi, Lajpat Nagar, Delhi (2025-10-04).jpg by Contrapunctus-1 (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Foul_with_tahina_at_Agasi,_Lajpat_Nagar,_Delhi_(2025-10-04).jpg
+- `grilled_chicken`: File:Meal on train (5078243199).jpg by Matt @ PEK from Taipei, Taiwan (CC BY-SA 2.0) https://commons.wikimedia.org/wiki/File:Meal_on_train_(5078243199).jpg
+- `grilled_fish`: File:Levrek Izgara Beykoz Koru Sosyal Tesisleri.JPG by Benreis (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Levrek_Izgara_Beykoz_Koru_Sosyal_Tesisleri.JPG
+- `hamam`: File:Hamam mahshi.jpg by medea_material (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Hamam_mahshi.jpg
+- `hawawshi`: File:Egyptian meatloaf.jpg by Mkevy (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Egyptian_meatloaf.jpg
+- `hawawshi_cheese`: File:Egyptian meatloaf.jpg by Mkevy (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Egyptian_meatloaf.jpg
+- `hotdog`: File:My hot dog at Hot Doug's.jpg by Benimoto (CC BY 2.0) https://commons.wikimedia.org/wiki/File:My_hot_dog_at_Hot_Doug%27s.jpg
+- `hummus`: File:Homemade hummus and pita 03.jpg by Satdeep Gill (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Homemade_hummus_and_pita_03.jpg
+- `iced_coffee`: File:Iced coffee (Eiskaffee).jpg by Anke Klitzing (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Iced_coffee_(Eiskaffee).jpg
+- `karkade`: File:Chai torsh - Hibiscus tea.png by MRG90 (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Chai_torsh_-_Hibiscus_tea.png
+- `kebab`: File:Lamb kebab skewer.jpg by P1898 (CC BY 4.0) https://commons.wikimedia.org/wiki/File:Lamb_kebab_skewer.jpg
+- `kebab_chicken`: File:Beef and Chicken Kebab Pita.jpg by Cyapoj (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Beef_and_Chicken_Kebab_Pita.jpg
+- `kofta`: File:Kafta shish kebab and grilled vegetables on salad - Cambridge, MA.jpg by Daderot (CC0) https://commons.wikimedia.org/wiki/File:Kafta_shish_kebab_and_grilled_vegetables_on_salad_-_Cambridge,_MA.jpg
+- `koshary`: File:Egyptian food Koshary.jpg by Dina Said  (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg
+- `koshary_royal`: File:Egyptian food Koshary.jpg by Dina Said  (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg
+- `kunafa`: File:Knafeh in Jaffa cafe.jpg by Artem.G (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Knafeh_in_Jaffa_cafe.jpg
+- `kunafa_mango`: File:Kunafa, Bangalore (2025) 07.jpg by Gpkp (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Kunafa,_Bangalore_(2025)_07.jpg
+- `lamb_chops`: File:Freshippo grilled lamb chops.jpg by Fumikas Sagisavas (CC0) https://commons.wikimedia.org/wiki/File:Freshippo_grilled_lamb_chops.jpg
+- `lemon_mint`: File:LemonMint Mojito.png by Priya lucy (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:LemonMint_Mojito.png
+- `lentil_soup`: File:Homemade Lentil Soup - Lavash 2025-02-10.jpg by Andy Li (CC0) https://commons.wikimedia.org/wiki/File:Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg
+- `lisan`: File:Lemon chicken orzo soup.jpg by Karen and Brad Emerson (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Lemon_chicken_orzo_soup.jpg
+- `liver_grill`: File:Spanish pork and Grilled Beef with Duck Liver Paella.jpg by Peachyeung316 (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Spanish_pork_and_Grilled_Beef_with_Duck_Liver_Paella.jpg
+- `mac_cheese`: File:Flickr qmnonic 123431456--Kraft Dinner and veggie dogs.jpg by Matt MacGillivray from Toronto, Ontario, Canada (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Flickr_qmnonic_123431456--Kraft_Dinner_and_veggie_dogs.jpg
+- `mahalabia`: File:Turkish muhallebi.jpg by E4024 (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Turkish_muhallebi.jpg
+- `mahshi`: File:Mahshi.JPG by Fadyatef (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Mahshi.JPG
+- `mango_juice`: File:Mango juice at Agasi, Lajpat Nagar, Delhi (2025-10-04).jpg by Contrapunctus-1 (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Mango_juice_at_Agasi,_Lajpat_Nagar,_Delhi_(2025-10-04).jpg
+- `margherita`: File:Margherita Originale.JPG by Mario56 (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG
+- `mixed_grill`: File:Mixed meat platter at Bella Vista Restaurant in Mostar, Bosnia and Herzegovina (2025).jpg by Minja Klarić (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Mixed_meat_platter_at_Bella_Vista_Restaurant_in_Mostar,_Bosnia_and_Herzegovina_(2025).jpg
+- `molokhia`: File:Molokheya hi res.JPG by Yosi I (CC BY 2.5) https://commons.wikimedia.org/wiki/File:Molokheya_hi_res.JPG
+- `om_ali`: File:Umm Ali.JPG by Miansari66 (CC0) https://commons.wikimedia.org/wiki/File:Umm_Ali.JPG
+- `omelette`: File:Cheese & Mushroom Omelette - The Bystander Cafe 2023-08-07.jpg by Andy Li (CC0) https://commons.wikimedia.org/wiki/File:Cheese_%26_Mushroom_Omelette_-_The_Bystander_Cafe_2023-08-07.jpg
+- `orange_juice`: File:Glass of Fresh Orange Juice.jpg by Rebeloasisx (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Glass_of_Fresh_Orange_Juice.jpg
+- `pepperoni`: File:Giorgio's Pizzeria Slice of Pepperoni Pizza (transparent background).png by Willis Lam (CC BY-SA 2.0) https://commons.wikimedia.org/wiki/File:Giorgio%27s_Pizzeria_Slice_of_Pepperoni_Pizza_(transparent_background).png
+- `qatayef`: File:Palestinian Qatayef 002.jpg by أمين (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Palestinian_Qatayef_002.jpg
+- `shakshouka`: File:Shakshuka by Calliopejen1.jpg by Calliopejen1 (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg
+- `shawarma`: File:Shawarma-sandwich-01.jpg by Vera Yu and David Li (CC BY 2.0) https://commons.wikimedia.org/wiki/File:Shawarma-sandwich-01.jpg
+- `shish_tawook`: File:Tavuk Şiş.jpg by Garrett Ziegler (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Tavuk_%C5%9Ei%C5%9F.jpg
+- `shrimp`: File:2026-05-24 01 Grilled Spot prawns (Pandalus platyceros) - Victoria BC CAN.jpg by Gordon Leggett (CC BY 4.0) https://commons.wikimedia.org/wiki/File:2026-05-24_01_Grilled_Spot_prawns_(Pandalus_platyceros)_-_Victoria_BC_CAN.jpg
+- `shrimp_rice`: File:Fried shrimp sandwich with rice and beans.jpg by FranHogan (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Fried_shrimp_sandwich_with_rice_and_beans.jpg
+- `strawberry_juice`: File:Smoothie de frutas naturales.jpg by Sergi Llop Penella (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Smoothie_de_frutas_naturales.jpg
+- `sugarcane`: File:Sugarcanejuice.jpg by Food Trails (CC BY-SA 2.0) https://commons.wikimedia.org/wiki/File:Sugarcanejuice.jpg
+- `tabbouleh`: File:Flickr - cyclonebill - Tabbouleh.jpg by cyclonebill (CC BY-SA 2.0) https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Tabbouleh.jpg
+- `tea`: File:Glass of tea 05119.jpg by Nevit Dilmen (CC BY-SA 3.0) https://commons.wikimedia.org/wiki/File:Glass_of_tea_05119.jpg
+- `turkish_coffee`: File:A small cup of coffee.JPG by Julius Schorzman (CC BY-SA 2.0) https://commons.wikimedia.org/wiki/File:A_small_cup_of_coffee.JPG
+- `waffle`: File:Chocolate Waffle (2026).jpg by Gpkp (CC BY-SA 4.0) https://commons.wikimedia.org/wiki/File:Chocolate_Waffle_(2026).jpg
+- `zalabia`: File:Lokma Galata Bridge.JPG by Benreis (CC BY 3.0) https://commons.wikimedia.org/wiki/File:Lokma_Galata_Bridge.JPG
