@@ -5,6 +5,9 @@ import 'data.dart';
 import 'state.dart';
 import 'widgets.dart';
 import 'screens_browse.dart';
+import 'screens_auth.dart';
+import 'screens_verify.dart';
+import 'tables.dart';
 
 Widget _empty(String emoji, String title, [String? sub, Widget? action]) => Center(
       child: Padding(
@@ -264,8 +267,8 @@ class TrackPage extends StatelessWidget {
       appBar: AppBar(title: Text('${a.t('order_no')} ${a.digits(o.id)}')),
       body: Ticker((c) {
         final step = o.step;
-        final secs = DateTime.now().difference(o.at).inSeconds;
-        final prog = (secs / 45).clamp(0.0, 1.0);
+        final prog = o.progress;
+        final stageAt = [o.acceptedAt, o.preparingAt, o.pickedAt, o.deliveredAt];
         final emojis = ['📝', '👨‍🍳', '🛵', '🎉'];
         return ListView(padding: const EdgeInsets.all(22), children: [
           Container(
@@ -317,12 +320,26 @@ class TrackPage extends StatelessWidget {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.only(bottom: 26, top: 10),
-                      child: Text(a.t(['step1', 'step2', 'step3', 'step4'][k]), style: TextStyle(fontWeight: k == step ? FontWeight.w900 : FontWeight.w600, fontSize: k == step ? 18 : 15, color: k <= step ? null : Colors.grey)),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(a.t(['step1', 'step2', 'step3', 'step4'][k]), style: TextStyle(fontWeight: k == step ? FontWeight.w900 : FontWeight.w600, fontSize: k == step ? 18 : 15, color: k <= step ? null : Colors.grey)),
+                        Text(a.clock(stageAt[k]), style: TextStyle(fontSize: 11.5, color: Colors.grey.shade600)),
+                      ]),
                     ),
                   ),
                 ]),
               ),
             ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            decoration: BoxDecoration(color: kRed.withOpacity(0.08), borderRadius: BorderRadius.circular(18)),
+            child: Row(children: [
+              const Icon(Icons.schedule_rounded, color: kRed, size: 20),
+              const SizedBox(width: 8),
+              Text(a.t('eta'), style: const TextStyle(fontWeight: FontWeight.w700)),
+              const Spacer(),
+              Text(a.clock(o.deliveredAt), style: const TextStyle(fontWeight: FontWeight.w900, color: kRed)),
+            ]),
+          ),
           const SizedBox(height: 8),
           _OrderSummary(o),
           const DemoBanner(),
@@ -373,17 +390,15 @@ class _BookingPageState extends State<BookingPage> {
   String? _rest;
   int _day = 0;
   String? _time;
+  String? _table;
   int _guests = 2;
   String _seat = 'indoor';
-  static const _times = ['12:00', '12:30', '13:00', '13:30', '14:00', '14:30', '15:00', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00', '21:30', '22:00'];
 
   @override
   void initState() {
     super.initState();
     _rest = widget.initialRest;
   }
-
-  bool _taken(String t, int day) => (t.hashCode + day * 7 + (_rest ?? '').hashCode) % 5 == 0;
 
   String _dayLabel(AppState a, DateTime d, int i) {
     if (i == 0) return a.t('today');
@@ -472,25 +487,64 @@ class _BookingPageState extends State<BookingPage> {
       Text(a.t('time'), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
       const SizedBox(height: 10),
       Wrap(spacing: 10, runSpacing: 10, children: [
-        for (final t in _times)
+        for (final t in kSlots)
           Builder(builder: (_) {
-            final taken = _taken(t, _day);
+            final free = _rest == null
+                ? null
+                : a.freeTables(restId: _rest!, date: days[_day], time: t, guests: _guests, zone: _seat).length;
+            final taken = free == 0;
             final on = _time == t;
             return Pop(
-              onTap: taken ? null : () => setState(() => _time = t),
+              onTap: taken
+                  ? null
+                  : () => setState(() {
+                        _time = t;
+                        _table = null;
+                      }),
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 250),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
                 decoration: BoxDecoration(
                   color: taken ? Colors.grey.withOpacity(0.15) : on ? kRed : Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(color: on ? kRed : Colors.grey.withOpacity(0.25)),
                 ),
-                child: Text(a.digits(t), style: TextStyle(fontWeight: FontWeight.w800, color: taken ? Colors.grey : on ? Colors.white : null, decoration: taken ? TextDecoration.lineThrough : null)),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(a.digits(t), style: TextStyle(fontWeight: FontWeight.w800, color: taken ? Colors.grey : on ? Colors.white : null, decoration: taken ? TextDecoration.lineThrough : null)),
+                  if (free != null)
+                    Text('${a.digits(free)} ${a.t('tables_free')}',
+                        style: TextStyle(fontSize: 9.5, color: taken ? Colors.grey : on ? Colors.white70 : Colors.grey.shade600)),
+                ]),
               ),
             );
           }),
       ]),
+      if (_rest != null && _time != null) ...[
+        const SizedBox(height: 22),
+        Text(a.t('pick_table'), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
+        const SizedBox(height: 10),
+        Wrap(spacing: 10, runSpacing: 10, children: [
+          for (final t in a.freeTables(restId: _rest!, date: days[_day], time: _time!, guests: _guests, zone: _seat))
+            Pop(
+              onTap: () => setState(() => _table = t.id),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  color: _table == t.id ? kRed : Theme.of(context).colorScheme.surface,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: _table == t.id ? kRed : Colors.grey.withOpacity(0.25)),
+                ),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text('${a.t('table')} ${a.digits(t.id.substring(1))}',
+                      style: TextStyle(fontWeight: FontWeight.w900, color: _table == t.id ? Colors.white : null)),
+                  Text('${a.digits(t.seats)} ${a.t('seats')}',
+                      style: TextStyle(fontSize: 10, color: _table == t.id ? Colors.white70 : Colors.grey.shade600)),
+                ]),
+              ),
+            ),
+        ]),
+      ],
       const SizedBox(height: 22),
       Row(children: [
         Text(a.t('guests'), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
@@ -531,10 +585,30 @@ class _BookingPageState extends State<BookingPage> {
           toast(context, a.t('time'), icon: Icons.error);
           return;
         }
-        final r = a.book(_rest!, days[_day], _time!, _guests, _seat);
+        if (_table == null) {
+          toast(context, a.t('pick_table'), icon: Icons.error);
+          return;
+        }
+        final r = a.bookTable(
+          restId: _rest!,
+          date: days[_day],
+          time: _time!,
+          guests: _guests,
+          zone: _seat,
+          tableId: _table!,
+        );
+        if (r == null) {
+          toast(context, a.t('err_table_taken'), icon: Icons.error);
+          setState(() {
+            _time = null;
+            _table = null;
+          });
+          return;
+        }
         Navigator.of(context).push(fadeSlide(TicketPage(r, celebrate: true)));
         setState(() {
           _time = null;
+          _table = null;
         });
       }, icon: Icons.event_available_rounded),
     ]);
@@ -580,11 +654,15 @@ class TicketPage extends StatelessWidget {
                       _kv(a.t('guests'), a.digits(r.guests)),
                     ]),
                     const SizedBox(height: 14),
-                    Row(children: [_kv(a.t('seating'), a.t(r.seating)), _kv(a.t('booking_code'), r.id)]),
+                    Row(children: [
+                      _kv(a.t('seating'), a.t(r.seating)),
+                      _kv(a.t('table'), a.digits(r.tableId.substring(1))),
+                      _kv(a.t('booking_code'), r.id),
+                    ]),
                     const SizedBox(height: 18),
                     Row(children: List.generate(24, (i) => Expanded(child: Container(height: 2, margin: const EdgeInsets.symmetric(horizontal: 2), color: Colors.grey.withOpacity(0.4))))),
                     const SizedBox(height: 18),
-                    SizedBox(width: 170, height: 170, child: CustomPaint(painter: QrPainter(r.id))),
+                    QrView(a.ticketTextFor(r), size: 200),
                     const SizedBox(height: 10),
                     Text(a.t('qr_hint'), style: TextStyle(color: Colors.grey.shade600)),
                   ]),
@@ -712,86 +790,266 @@ class OrdersPage extends StatelessWidget {
 // --------------------------------------------------------------- Profile
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
+
   @override
   Widget build(BuildContext context) {
     final a = Scope.of(context);
-    Widget tile(IconData i, String t, VoidCallback f, {Widget? trailing}) => Pop(
+    Widget tile(IconData i, String label, VoidCallback f,
+            {Widget? trailing, Color iconColor = kRed}) =>
+        Pop(
           onTap: f,
           child: Container(
             margin: const EdgeInsets.only(bottom: 10),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-            decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface,
+                borderRadius: BorderRadius.circular(20)),
             child: Row(children: [
-              Container(padding: const EdgeInsets.all(8), decoration: BoxDecoration(color: kRed.withOpacity(0.12), borderRadius: BorderRadius.circular(12)), child: Icon(i, color: kRed, size: 22)),
+              Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                      color: iconColor.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(12)),
+                  child: Icon(i, color: iconColor, size: 22)),
               const SizedBox(width: 14),
-              Expanded(child: Text(t, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5))),
+              Expanded(
+                  child: Text(label,
+                      style: const TextStyle(
+                          fontWeight: FontWeight.w800, fontSize: 15.5))),
               trailing ?? const Icon(Icons.chevron_right_rounded, color: Colors.grey),
             ]),
           ),
         );
+
     return SafeArea(
       bottom: false,
       child: ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 120), children: [
         Reveal(
           child: Container(
             padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(gradient: const LinearGradient(colors: [kRedLight, kRed]), borderRadius: BorderRadius.circular(28), boxShadow: [BoxShadow(color: kRed.withOpacity(0.4), blurRadius: 20, offset: const Offset(0, 8))]),
+            decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [kRedLight, kRed]),
+                borderRadius: BorderRadius.circular(28),
+                boxShadow: [
+                  BoxShadow(
+                      color: kRed.withOpacity(0.4),
+                      blurRadius: 20,
+                      offset: const Offset(0, 8))
+                ]),
             child: Row(children: [
-              Container(width: 64, height: 64, decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle), alignment: Alignment.center, child: Text(a.userName.isEmpty ? '🙂' : a.userName.characters.first.toUpperCase(), style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: kRed))),
+              Container(
+                  width: 64,
+                  height: 64,
+                  decoration: const BoxDecoration(
+                      color: Colors.white, shape: BoxShape.circle),
+                  alignment: Alignment.center,
+                  child: Text(
+                      a.userName.isEmpty
+                          ? '🙂'
+                          : a.userName.characters.first.toUpperCase(),
+                      style: const TextStyle(
+                          fontSize: 30, fontWeight: FontWeight.w900, color: kRed))),
               const SizedBox(width: 16),
-              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(a.userName.isEmpty ? '—' : a.userName, style: const TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w900)),
-                if (a.phone.isNotEmpty) Text(a.digits(a.phone), style: const TextStyle(color: Colors.white70)),
-              ])),
-              Pop(onTap: () => _editName(context, a), child: const Icon(Icons.edit_rounded, color: Colors.white)),
+              Expanded(
+                  child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                    Text(a.userName.isEmpty ? '—' : a.userName,
+                        style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 21,
+                            fontWeight: FontWeight.w900)),
+                    Text(a.email,
+                        style: const TextStyle(color: Colors.white70, fontSize: 13)),
+                    if (a.phone.isNotEmpty)
+                      Text(a.digits(a.phone),
+                          style: const TextStyle(color: Colors.white70)),
+                  ])),
+              Pop(
+                  onTap: () => _editProfile(context, a),
+                  child: const Icon(Icons.edit_rounded, color: Colors.white)),
             ]),
           ),
         ),
-        const SizedBox(height: 20),
-        Reveal(index: 1, child: tile(Icons.favorite_rounded, a.t('favorites'), () => Navigator.of(context).push(fadeSlide(const FavoritesPage())))),
-        Reveal(index: 2, child: tile(Icons.location_on_rounded, a.t('addresses'), () => Navigator.of(context).push(fadeSlide(const AddressesPage())))),
+        const SizedBox(height: 18),
         Reveal(
-          index: 3,
-          child: tile(Icons.language_rounded, a.t('language'), () => a.setLang(!a.ar), trailing: Text(a.ar ? 'العربية' : 'English', style: const TextStyle(color: kRed, fontWeight: FontWeight.w900))),
+            index: 1,
+            child: tile(Icons.qr_code_scanner_rounded, a.t('verify_ticket'),
+                () => Navigator.of(context).push(fadeSlide(const ScanPage())))),
+        Reveal(
+            index: 2,
+            child: tile(Icons.favorite_rounded, a.t('favorites'),
+                () => Navigator.of(context).push(fadeSlide(const FavoritesPage())))),
+        Reveal(
+            index: 3,
+            child: tile(Icons.location_on_rounded, a.t('addresses'),
+                () => Navigator.of(context).push(fadeSlide(const AddressesPage())))),
+        Reveal(
+            index: 4,
+            child: tile(Icons.lock_reset_rounded, a.t('change_pass'),
+                () => _changePassword(context, a))),
+        Reveal(
+            index: 5,
+            child: tile(Icons.language_rounded, a.t('language'),
+                () => a.setLang(!a.ar),
+                trailing: Text(a.ar ? 'العربية' : 'English',
+                    style: const TextStyle(
+                        color: kRed, fontWeight: FontWeight.w900)))),
+        Reveal(
+            index: 6,
+            child: tile(Icons.dark_mode_rounded, a.t('dark'),
+                () => a.setDark(!a.dark),
+                trailing: Switch(value: a.dark, activeColor: kRed, onChanged: a.setDark))),
+        Reveal(
+            index: 7,
+            child: tile(Icons.info_rounded, a.t('about'),
+                () => Navigator.of(context).push(fadeSlide(const AboutPage())))),
+        Reveal(
+          index: 8,
+          child: tile(Icons.logout_rounded, a.t('sign_out'), () async {
+            await a.signOut();
+            if (context.mounted) {
+              Navigator.of(context).pushAndRemoveUntil(
+                  fadeSlide(const LoginPage()), (r) => r.isFirst);
+            }
+          }, iconColor: const Color(0xFF6B7280)),
         ),
-        Reveal(index: 4, child: tile(Icons.dark_mode_rounded, a.t('dark'), () => a.setDark(!a.dark), trailing: Switch(value: a.dark, activeColor: kRed, onChanged: a.setDark))),
-        Reveal(index: 5, child: tile(Icons.info_rounded, a.t('about'), () => Navigator.of(context).push(fadeSlide(const AboutPage())))),
         Reveal(
-          index: 6,
+          index: 9,
           child: tile(Icons.delete_forever_rounded, a.t('reset'), () async {
+            final ok = await showDialog<bool>(
+              context: context,
+              builder: (c) => AlertDialog(
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(22)),
+                title: Text(a.t('reset')),
+                content: Text(a.t('reset_confirm'),
+                    style: const TextStyle(height: 1.6)),
+                actions: [
+                  TextButton(
+                      onPressed: () => Navigator.pop(c, false),
+                      child: Text(a.t('cancel'))),
+                  TextButton(
+                      onPressed: () => Navigator.pop(c, true),
+                      child: Text(a.t('yes_delete'),
+                          style: const TextStyle(color: kRed))),
+                ],
+              ),
+            );
+            if (ok != true) return;
             await a.resetAll();
-            if (context.mounted) Navigator.of(context).popUntil((r) => r.isFirst);
+            if (context.mounted) {
+              Navigator.of(context).pushAndRemoveUntil(
+                  fadeSlide(const LoginPage()), (r) => r.isFirst);
+            }
           }),
         ),
         const SizedBox(height: 10),
-        Center(child: Text(a.t('demo_note'), textAlign: TextAlign.center, style: TextStyle(color: Colors.grey.shade500, fontSize: 12))),
+        Center(
+            child: Text(a.t('demo_note'),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.grey.shade500, fontSize: 12))),
       ]),
     );
   }
 
-  void _editName(BuildContext context, AppState a) {
-    final n = TextEditingController(text: a.userName), p = TextEditingController(text: a.phone);
+  void _editProfile(BuildContext context, AppState a) {
+    final n = TextEditingController(text: a.userName);
+    final p = TextEditingController(text: a.phone);
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       builder: (c) => Directionality(
         textDirection: a.ar ? TextDirection.rtl : TextDirection.ltr,
         child: Padding(
-          padding: EdgeInsets.fromLTRB(22, 22, 22, 22 + MediaQuery.of(c).viewInsets.bottom),
+          padding: EdgeInsets.fromLTRB(
+              22, 22, 22, 22 + MediaQuery.of(c).viewInsets.bottom),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            TextField(controller: n, decoration: InputDecoration(labelText: a.t('name'))),
+            TextField(
+                controller: n,
+                decoration: InputDecoration(labelText: a.t('name'))),
             const SizedBox(height: 12),
-            TextField(controller: p, keyboardType: TextInputType.phone, decoration: InputDecoration(labelText: a.t('phone'))),
+            TextField(
+                controller: p,
+                keyboardType: TextInputType.phone,
+                decoration: InputDecoration(labelText: a.t('phone'))),
             const SizedBox(height: 18),
             RedButton(a.t('save'), () {
-              a.userName = n.text.trim();
-              a.phone = p.text.trim();
-              a.change();
+              a.updateProfile(name: n.text, phoneNumber: p.text);
               Navigator.pop(c);
             }),
           ]),
         ),
+      ),
+    );
+  }
+
+  void _changePassword(BuildContext context, AppState a) {
+    final cur = TextEditingController();
+    final next = TextEditingController();
+    final again = TextEditingController();
+    String? err;
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      builder: (c) => StatefulBuilder(
+        builder: (c, setSheet) {
+          return Directionality(
+            textDirection: a.ar ? TextDirection.rtl : TextDirection.ltr,
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                  22, 22, 22, 22 + MediaQuery.of(c).viewInsets.bottom),
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(a.t('change_pass'),
+                    style: const TextStyle(
+                        fontSize: 19, fontWeight: FontWeight.w900)),
+                const SizedBox(height: 16),
+                TextField(
+                    controller: cur,
+                    obscureText: true,
+                    decoration:
+                        InputDecoration(labelText: a.t('current_pass'))),
+                const SizedBox(height: 12),
+                TextField(
+                    controller: next,
+                    obscureText: true,
+                    decoration:
+                        InputDecoration(labelText: a.t('new_pass'))),
+                const SizedBox(height: 12),
+                TextField(
+                    controller: again,
+                    obscureText: true,
+                    decoration:
+                        InputDecoration(labelText: a.t('confirm_pass'))),
+                if (err != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: Text(err!,
+                        style: const TextStyle(
+                            color: kRed, fontWeight: FontWeight.w700)),
+                  ),
+                const SizedBox(height: 18),
+                RedButton(a.t('save'), () {
+                  if (next.text != again.text) {
+                    setSheet(() => err = a.t('err_pass_match'));
+                    return;
+                  }
+                  final problem = a.changePassword(cur.text, next.text);
+                  if (problem != null) {
+                    setSheet(() => err = a.t(problem));
+                    return;
+                  }
+                  Navigator.pop(c);
+                  toast(context, a.t('pass_changed'));
+                }),
+              ]),
+            ),
+          );
+        },
       ),
     );
   }

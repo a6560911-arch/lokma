@@ -6,6 +6,7 @@ import 'state.dart';
 import 'widgets.dart';
 import 'screens_browse.dart';
 import 'screens_order.dart';
+import 'screens_auth.dart';
 
 final String kStart = Uri.base.queryParameters['start'] ?? '';
 final String kLang = Uri.base.queryParameters['lang'] ?? '';
@@ -116,36 +117,15 @@ class _SplashState extends State<Splash> with TickerProviderStateMixin {
       return;
     }
     _gone = true;
-    if (kStart.isNotEmpty) {
-      a.onboarded = true;
-      if (kLang == 'en') a.ar = false;
-      if (kDarkT) a.dark = true;
-      a.userName = 'Ahmed';
-      a.addresses = ['Beni Suef, Nile Corniche 12'];
-      if (a.cart.isEmpty) {
-        a.cart.add(CartLine('koshary', 1, ['spicy'], '', 2));
-        a.cart.add(CartLine('mixed_grill', 1, [], '', 1));
-        a.cart.add(CartLine('mango_juice', 2, [], '', 2));
-      }
-      if (a.orders.isEmpty) a.orders.add(Order('LK7Q2', DateTime.now(), List.of(a.cart), 400, 20, 0, 420, a.addresses.first, 'cash'));
-      if (a.reservations.isEmpty) a.reservations.add(Reservation('BX9M4', 'r_grill', DateTime.now(), '20:00', 4, 'family'));
-      final tabs = {'home': 0, 'explore': 1, 'booking': 2, 'orders': 3, 'profile': 4};
-      final n = Navigator.of(context);
-      n.pushReplacement(fadeSlide(Shell(initial: tabs[kStart] ?? 0)));
-      a.change();
-      Future.delayed(const Duration(milliseconds: 300), () {
-        if (kStart == 'item') n.push(fadeSlide(ItemPage(itemOf('kunafa'), '')));
-        if (kStart == 'item2') n.push(fadeSlide(ItemPage(itemOf('mixed_grill'), '')));
-        if (kStart == 'rest') n.push(fadeSlide(RestaurantPage(restOf('r_beit'))));
-        if (kStart == 'cart') n.push(fadeSlide(const CartPage()));
-        if (kStart == 'checkout') n.push(fadeSlide(const CheckoutPage()));
-        if (kStart == 'ticket') n.push(fadeSlide(TicketPage(a.reservations.first, celebrate: true)));
-        if (kStart == 'track') n.push(fadeSlide(TrackPage(a.orders.first)));
-        if (kStart == 'success') n.push(fadeSlide(SuccessPage(a.orders.first)));
-      });
-      return;
+    if (kLang == 'en') a.ar = false;
+    if (kDarkT) a.dark = true;
+    if (a.signedIn) {
+      Navigator.of(context).pushReplacement(fadeSlide(const Shell()));
+    } else if (a.onboarded) {
+      Navigator.of(context).pushReplacement(fadeSlide(const LoginPage()));
+    } else {
+      Navigator.of(context).pushReplacement(fadeSlide(const Onboarding()));
     }
-    Navigator.of(context).pushReplacement(fadeSlide(a.onboarded ? const Shell() : const Onboarding()));
   }
 
   @override
@@ -310,7 +290,9 @@ class _OnboardingState extends State<Onboarding> {
   }
 
   void _finish(BuildContext c) {
-    Navigator.of(c).pushReplacement(fadeSlide(const Login()));
+    final a = Scope.of(c);
+    a.setOnboarded();
+    Navigator.of(c).pushReplacement(fadeSlide(const LoginPage()));
   }
 }
 
@@ -361,65 +343,6 @@ class _SlideState extends State<_Slide> with SingleTickerProviderStateMixin {
         const SizedBox(height: 12),
         Reveal(index: 2, child: Text(widget.desc, textAlign: TextAlign.center, style: TextStyle(fontSize: 16, color: Colors.grey.shade600, height: 1.6))),
       ]),
-    );
-  }
-}
-
-// ---------------------------------------------------------------- Login
-class Login extends StatefulWidget {
-  const Login({super.key});
-  @override
-  State<Login> createState() => _LoginState();
-}
-
-class _LoginState extends State<Login> {
-  final _n = TextEditingController(), _p = TextEditingController();
-  String? _err;
-  @override
-  Widget build(BuildContext context) {
-    final a = Scope.of(context);
-    return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(26),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const SizedBox(height: 20),
-            const Reveal(child: Row(mainAxisSize: MainAxisSize.min, children: [LokmaLogo(size: 84), SizedBox(width: 6), LokmaWord(size: 40)])),
-            const SizedBox(height: 28),
-            Reveal(index: 1, child: Text(a.t('welcome'), style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w900))),
-            Reveal(index: 2, child: Text(a.t('login_sub'), style: TextStyle(fontSize: 16, color: Colors.grey.shade600))),
-            const SizedBox(height: 28),
-            Reveal(index: 3, child: TextField(controller: _n, decoration: InputDecoration(labelText: a.t('name'), prefixIcon: const Icon(Icons.person_outline), errorText: _err))),
-            const SizedBox(height: 14),
-            Reveal(index: 4, child: TextField(controller: _p, keyboardType: TextInputType.phone, decoration: InputDecoration(labelText: a.t('phone'), prefixIcon: const Icon(Icons.phone_outlined)))),
-            const SizedBox(height: 26),
-            Reveal(
-              index: 5,
-              child: RedButton(a.t('continue'), () {
-                if (_n.text.trim().isEmpty) {
-                  setState(() => _err = a.t('need_name'));
-                  return;
-                }
-                a.finishOnboarding(_n.text, _p.text);
-                Navigator.of(context).pushReplacement(fadeSlide(const Shell()));
-              }),
-            ),
-            const SizedBox(height: 10),
-            Reveal(
-              index: 6,
-              child: Center(
-                child: TextButton(
-                  onPressed: () {
-                    a.finishOnboarding(a.ar ? 'ضيف' : 'Guest', '');
-                    Navigator.of(context).pushReplacement(fadeSlide(const Shell()));
-                  },
-                  child: Text(a.t('guest'), style: const TextStyle(fontWeight: FontWeight.w700)),
-                ),
-              ),
-            ),
-          ]),
-        ),
-      ),
     );
   }
 }

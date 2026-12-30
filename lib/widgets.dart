@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:qr/qr.dart';
 import 'data.dart';
 import 'state.dart';
 
@@ -294,43 +295,52 @@ class SectionTitle extends StatelessWidget {
   }
 }
 
-/// Pseudo QR code painted from a string hash (demo ticket).
-class QrPainter extends CustomPainter {
+/// A real, scannable QR code drawn from [data].
+class QrView extends StatelessWidget {
   final String data;
-  QrPainter(this.data);
+  final double size;
+  final Color color;
+  const QrView(this.data, {super.key, this.size = 190, this.color = kInk});
+
+  @override
+  Widget build(BuildContext context) {
+    final code = QrCode(
+      payload: QrPayload.fromString(data),
+      errorCorrectLevel: QrErrorCorrectLevel.medium,
+    );
+    final image = QrImage(code);
+    return Container(
+      width: size,
+      height: size,
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18)),
+      child: CustomPaint(painter: QrImagePainter(image, color)),
+    );
+  }
+}
+
+class QrImagePainter extends CustomPainter {
+  final QrImage image;
+  final Color color;
+  QrImagePainter(this.image, this.color);
+
   @override
   void paint(Canvas canvas, Size size) {
-    const n = 25;
+    final n = image.moduleCount;
     final cell = size.width / n;
-    final rnd = Random(data.hashCode);
-    final p = Paint()..color = kInk;
-    bool finder(int x, int y) =>
-        (x < 8 && y < 8) || (x >= n - 8 && y < 8) || (x < 8 && y >= n - 8);
-    for (var y = 0; y < n; y++) {
-      for (var x = 0; x < n; x++) {
-        if (finder(x, y)) continue;
-        if (rnd.nextBool()) {
-          canvas.drawRRect(
-              RRect.fromRectAndRadius(Rect.fromLTWH(x * cell, y * cell, cell, cell).deflate(0.5), Radius.circular(cell * 0.25)), p);
+    final paint = Paint()..color = color;
+    for (var r = 0; r < n; r++) {
+      for (var c = 0; c < n; c++) {
+        if (image.isDark(r, c)) {
+          canvas.drawRect(Rect.fromLTWH(c * cell, r * cell, cell + 0.4, cell + 0.4), paint);
         }
       }
     }
-    void eye(int ox, int oy) {
-      canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(ox * cell, oy * cell, 7 * cell, 7 * cell), Radius.circular(cell)), p);
-      canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH((ox + 1) * cell, (oy + 1) * cell, 5 * cell, 5 * cell), Radius.circular(cell * 0.7)),
-          Paint()..color = Colors.white);
-      canvas.drawRRect(
-          RRect.fromRectAndRadius(Rect.fromLTWH((ox + 2) * cell, (oy + 2) * cell, 3 * cell, 3 * cell), Radius.circular(cell * 0.5)), Paint()..color = kRed);
-    }
-
-    eye(0, 0);
-    eye(n - 7, 0);
-    eye(0, n - 7);
   }
 
   @override
-  bool shouldRepaint(covariant QrPainter old) => old.data != data;
+  bool shouldRepaint(covariant QrImagePainter old) =>
+      old.image != image || old.color != color;
 }
 
 /// Confetti burst.
