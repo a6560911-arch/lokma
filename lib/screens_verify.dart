@@ -187,7 +187,7 @@ class _ScanPageState extends State<ScanPage> {
                   style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
               const SizedBox(height: 4),
               Text(
-                '${a.digits(r.code ?? '')} · ${a.digits(r.date ?? '')} · ${a.digits(r.time ?? '')} · ${a.t('table')} ${a.digits(r.tableId ?? '')}',
+                '${a.digits(r.code ?? '')} · ${a.digits(r.date ?? '')} · ${a.digits(r.time ?? '')} · ${a.t('table')} ${a.digits((r.tableId ?? '').replaceFirst('T', ''))}',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
               ),
